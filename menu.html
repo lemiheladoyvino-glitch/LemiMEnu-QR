@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lemi · helado y vino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#e9e6df;
+    --stone-2:#dedad1;
+    --ink:#1c1917;
+    --cream:#f8f6f1;
+    --lime:#d7ff3b;
+    --wine:#7a1f2b;
+    --wine-soft:#f1e3e0;
+    --rule: rgba(28,25,23,0.14);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.03), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(0,0,0,0.04), transparent 45%),
+      var(--stone);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:32px 16px 64px;
+  }
+
+  .page{
+    width:100%;
+    max-width:640px;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom:28px;
+  }
+
+  .mark{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(40px, 9vw, 56px);
+    letter-spacing:-0.02em;
+    line-height:0.9;
+    margin:0;
+  }
+
+  .mark sup{
+    font-size:0.32em;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    vertical-align: 0.9em;
+    margin-left:6px;
+    color:var(--ink);
+    opacity:0.55;
+  }
+
+  .icons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin:14px 0 6px;
+  }
+
+  .icons svg{
+    width:46px;
+    height:46px;
+    stroke:var(--ink);
+    stroke-width:2.2;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  /* toggle */
+  .toggle{
+    display:flex;
+    gap:8px;
+    background:var(--stone-2);
+    border:1.5px solid var(--rule);
+    border-radius:999px;
+    padding:6px;
+    margin:22px auto 0;
+    max-width:420px;
+  }
+
+  .toggle button{
+    flex:1;
+    border:none;
+    background:transparent;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.02em;
+    padding:12px 10px;
+    border-radius:999px;
+    cursor:pointer;
+    color:var(--ink);
+    opacity:0.55;
+    transition:all 0.25s ease;
+  }
+
+  .toggle button.active{
+    opacity:1;
+    color:var(--ink);
+    background:var(--cream);
+    box-shadow:0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  #tab-food.active{ box-shadow:0 2px 0 var(--lime), 0 2px 6px rgba(0,0,0,0.12); }
+  #tab-drinks.active{ background:var(--wine-soft); box-shadow:0 2px 0 var(--wine), 0 2px 6px rgba(0,0,0,0.12); }
+
+  main{
+    background:var(--cream);
+    border-radius:18px;
+    margin-top:24px;
+    padding:36px 30px 28px;
+    box-shadow:0 18px 40px rgba(28,25,23,0.10);
+  }
+
+  .panel{ display:none; }
+  .panel.active{ display:block; animation:rise 0.35s ease; }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .section{
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:4px 18px;
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .section:last-of-type{ border-bottom:none; }
+
+  .section h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:20px;
+    margin:2px 0 0;
+    grid-column:1;
+  }
+
+  .items{ grid-column:2; }
+
+  .row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:5px 0;
+    font-size:15px;
+  }
+
+  .row .name{ max-width:72%; }
+  .row .desc{
+    display:block;
+    font-size:12.5px;
+    font-style:italic;
+    color:rgba(28,25,23,0.6);
+    margin-top:1px;
+  }
+  .row .price{ font-weight:700; white-space:nowrap; }
+
+  .note{
+    font-size:14px;
+    line-height:1.5;
+    padding:16px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .note:last-of-type{ border-bottom:none; }
+  .note strong{ font-family:'Fraunces', serif; font-style:italic; }
+
+  .allergy{
+    font-size:12px;
+    font-style:italic;
+    text-align:center;
+    opacity:0.65;
+    margin-top:18px;
+  }
+
+  .handle{
+    text-align:center;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:14px;
+    margin-top:14px;
+    opacity:0.75;
+  }
+
+  @media (max-width:420px){
+    .section{ grid-template-columns:1fr; gap:2px; }
+    .section h2{ margin-bottom:4px; }
+    main{ padding:26px 18px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1 class="mark">lemi<sup>helado y vino</sup></h1>
+    <div class="icons">
+      <svg viewBox="0 0 64 64"><path d="M22 26c-4-6 0-14 8-14 3-8 15-8 16 1 8-1 10 9 4 13"/><path d="M18 27h28l-3 6H21z"/><path d="M22 33l3 22a4 4 0 0 0 8 0v-8"/><path d="M43 33l-3 22a4 4 0 0 1-8 0v-8"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M22 8h20l-2 20c-1 8-6 11-8 12v14"/><path d="M32 40c-2-1-7-4-8-12L22 8"/><path d="M20 54h24"/><path d="M32 40v14"/></svg>
+    </div>
+
+    <div class="toggle">
+      <button id="tab-food" class="active" onclick="showPanel('food')">menú</button>
+      <button id="tab-drinks" onclick="showPanel('drinks')">vinos &amp; cócteles</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- MENU COMIDA / HELADO -->
+    <section id="panel-food" class="panel active">
+
+      <div class="section">
+        <h2>helado</h2>
+        <div class="items">
+          <div class="row"><span class="name">un sabor</span><span class="price">80</span></div>
+          <div class="row"><span class="name">dos sabores</span><span class="price">110</span></div>
+          <div class="row"><span class="name">degustación 4 sabores</span><span class="price">160</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>café</h2>
+        <div class="items">
+          <div class="row"><span class="name">espresso</span><span class="price">40</span></div>
+          <div class="row"><span class="name">americano</span><span class="price">45</span></div>
+          <div class="row"><span class="name">latte</span><span class="price">60</span></div>
+          <div class="row"><span class="name">chai latte</span><span class="price">65</span></div>
+          <div class="row"><span class="name">matcha latte</span><span class="price">65</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>otras</h2>
+        <div class="items">
+          <div class="row"><span class="name">Sn Pellegrino</span><span class="price">45</span></div>
+          <div class="row"><span class="name">Shorle Felix</span><span class="price">60</span></div>
+          <div class="row"><span class="name">agua marina</span><span class="price">60</span></div>
+          <div class="row"><span class="name">agua natural</span><span class="price">20</span></div>
+          <div class="row"><span class="name">coca cola</span><span class="price">40</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>botana</h2>
+        <div class="items">
+          <div class="row"><span class="name">aceitunas rellenas (100 gr)</span><span class="price">65</span></div>
+          <div class="row"><span class="name">pistaches (25 gr)</span><span class="price">55</span></div>
+          <div class="row"><span class="name">chips (80 gr)</span><span class="price">65</span></div>
+          <div class="row"><span class="name">chips con mejillones</span><span class="price">190</span></div>
+          <div class="row"><span class="name">sardinas</span><span class="price">250</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>extras</h2>
+        <div class="items">
+          <div class="row"><span class="name">jamón serrano</span><span class="price">50</span></div>
+          <div class="row"><span class="name">mejillones</span><span class="price">30</span></div>
+          <div class="row"><span class="name">queso parmesano</span><span class="price">30</span></div>
+          <div class="row"><span class="name">pan</span><span class="price">30</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>charcutería</h2>
+        <div class="items">
+          <p style="font-size:13px; margin:0 0 10px; opacity:0.7;">tablas acompañadas de pan artesanal, dips de la casa, mermeladas o miel incluidos</p>
+          <div class="row"><span class="name">quesos<span class="desc">selección de quesos maduros y suaves nacionales e importados</span></span><span class="price">220</span></div>
+          <div class="row"><span class="name">embutidos<span class="desc">jamones y embutidos curados de la región</span></span><span class="price">240</span></div>
+          <div class="row"><span class="name">mixta<span class="desc">combinación de quesos y embutidos para compartir</span></span><span class="price">360</span></div>
+          <div class="row"><span class="name">tigille<span class="desc">stracciatella fresca y una selección de jamón serrano, salami, lomo embuchado y lomo canadiense</span></span><span class="price">320</span></div>
+        </div>
+      </div>
+
+      <p class="allergy">*en caso de alguna alergia, favor de comunicarlo a nuestro staff</p>
+      <p class="handle">@lemiheladoyvino</p>
+    </section>
+
+    <!-- MENU VINOS Y COCTELES -->
+    <section id="panel-drinks" class="panel">
+
+      <div class="section">
+        <h2>vinos</h2>
+        <div class="items">
+          <div class="row"><span class="name">V. Blanco</span><span class="price">110</span></div>
+          <div class="row"><span class="name">V. Rosa</span><span class="price">110</span></div>
+          <div class="row"><span class="name">V. Tinto</span><span class="price">110</span></div>
+          <div class="row"><span class="name">V. Naranja</span><span class="price">150</span></div>
+          <div class="row"><span class="name">V. Espumoso</span><span class="price">150</span></div>
+          <div class="row"><span class="name">Lata de espumoso rosado/blanco</span><span class="price">120</span></div>
+        </div>
+      </div>
+
+      <p class="note"><strong>Buscas una botella :)</strong><br>Nuestra selección cambia constantemente. Con gusto te ayudamos a elegir la botella ideal.</p>
+
+      <div class="section">
+        <h2>cócteles</h2>
+        <div class="items">
+          <div class="row"><span class="name">Negroni clásico</span><span class="price">160</span></div>
+          <div class="row"><span class="name">Negroni lemi</span><span class="price">160</span></div>
+          <div class="row"><span class="name">Negroni mexa</span><span class="price">170</span></div>
+          <div class="row"><span class="name">Vermut de la casa</span><span class="price">140</span></div>
+          <div class="row"><span class="name">Vermut<span class="desc">pregunta por las etiquetas disponibles</span></span><span class="price">180</span></div>
+          <div class="row"><span class="name">Hugo Spritz</span><span class="price">210</span></div>
+          <div class="row"><span class="name">Aperol Spritz</span><span class="price">180</span></div>
+          <div class="row"><span class="name">Boulevardier</span><span class="price">160</span></div>
+          <div class="row"><span class="name">Limoncello Spritz</span><span class="price">180</span></div>
+          <div class="row"><span class="name">Sbagliato</span><span class="price">180</span></div>
+          <div class="row"><span class="name">Marianito</span><span class="price">160</span></div>
+          <div class="row"><span class="name">Carajillo</span><span class="price">120</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>cócteles de la casa</h2>
+        <div class="items">
+          <div class="row"><span class="name">Rose float</span><span class="price">160</span></div>
+          <div class="row"><span class="name">Espumoso float</span><span class="price">170</span></div>
+          <div class="row"><span class="name">Carajillo affogato</span><span class="price">170</span></div>
+          <div class="row"><span class="name">Negroni float</span><span class="price">220</span></div>
+          <div class="row"><span class="name">Affogato tiramisú</span><span class="price">120</span></div>
+          <div class="row"><span class="name">Tinto de verano</span><span class="price">150</span></div>
+        </div>
+      </div>
+
+      <p class="handle">@lemiheladoyvino</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  function showPanel(name){
+    document.getElementById('panel-food').classList.toggle('active', name==='food');
+    document.getElementById('panel-drinks').classList.toggle('active', name==='drinks');
+    document.getElementById('tab-food').classList.toggle('active', name==='food');
+    document.getElementById('tab-drinks').classList.toggle('active', name==='drinks');
+  }
+</script>
+</body>
+</html>
