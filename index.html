@@ -5,29 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>lemi · helado y vino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face{
+    font-family:'Genty';
+    src:url('fonts/Genty.otf') format('opentype'), url('fonts/Genty.ttf') format('truetype');
+    font-weight:400; font-display:swap;
+  }
   :root{
-    --stone:#e9e6df;
-    --stone-2:#dedad1;
-    --ink:#1c1917;
-    --cream:#f8f6f1;
-    --lime:#d7ff3b;
-    --wine:#7a1f2b;
-    --wine-soft:#f1e3e0;
-    --rule: rgba(28,25,23,0.14);
+    --noche:#16130e;
+    --noche-2:#1e1a13;
+    --noche-3:#241f16;
+    --ink:#ece3d0;
+    --cream:#1e1a13;
+    --stone:#16130e;
+    --stone-2:#241f16;
+    --crema-suave:rgba(236,227,208,0.6);
+    --salvia:#a8b08f;
+    --ambar:#d0a15a;
+    --wine:#b06a4a;
+    --lime:#a8b08f;
+    --wine-soft:#241f16;
+    --rule: rgba(236,227,208,0.14);
+    --display:'Genty','Archivo',sans-serif;
   }
 
   *{box-sizing:border-box;}
 
   body{
     margin:0;
-    background:
-      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.03), transparent 40%),
-      radial-gradient(circle at 80% 90%, rgba(0,0,0,0.04), transparent 45%),
-      var(--stone);
+    background:var(--noche);
     color:var(--ink);
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'Archivo', sans-serif;
+    font-weight:300;
     min-height:100vh;
     display:flex;
     justify-content:center;
@@ -36,6 +47,7 @@
     -moz-osx-font-smoothing:grayscale;
     text-rendering:optimizeLegibility;
   }
+  ::selection{ background:var(--salvia); color:var(--noche); }
 
   .page{
     width:100%;
@@ -48,7 +60,7 @@
   }
 
   .mark{
-    font-family:'Fraunces', serif;
+    font-family:var(--display);
     font-weight:900;
     font-size:clamp(40px, 9vw, 56px);
     letter-spacing:-0.02em;
@@ -100,7 +112,7 @@
     flex:1;
     border:none;
     background:transparent;
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'Archivo', sans-serif;
     font-weight:700;
     font-size:14px;
     letter-spacing:0.02em;
@@ -115,19 +127,20 @@
   .toggle button.active{
     opacity:1;
     color:var(--ink);
-    background:var(--cream);
-    box-shadow:0 2px 6px rgba(0,0,0,0.12);
+    background:#332b1e;
+    box-shadow:inset 0 0 0 1px rgba(236,227,208,0.12);
   }
 
-  #tab-food.active{ box-shadow:0 2px 0 var(--lime), 0 2px 6px rgba(0,0,0,0.12); }
-  #tab-drinks.active{ background:var(--wine-soft); box-shadow:0 2px 0 var(--wine), 0 2px 6px rgba(0,0,0,0.12); }
+  #tab-food.active{ box-shadow:inset 0 -3px 0 var(--salvia), inset 0 0 0 1px rgba(236,227,208,0.12); }
+  #tab-drinks.active{ box-shadow:inset 0 -3px 0 var(--ambar), inset 0 0 0 1px rgba(236,227,208,0.12); }
 
   main{
     background:var(--cream);
     border-radius:18px;
     margin-top:24px;
     padding:36px 30px 28px;
-    box-shadow:0 18px 40px rgba(28,25,23,0.10);
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+    border:1px solid rgba(236,227,208,0.08);
   }
 
   .panel{ display:none; }
@@ -149,10 +162,11 @@
   .section:last-of-type{ border-bottom:none; }
 
   .section h2{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-style:italic;
-    font-size:20px;
+    font-family:var(--display);
+    font-weight:400;
+    font-size:22px;
+    letter-spacing:0.01em;
+    color:var(--salvia);
     margin:2px 0 0;
     grid-column:1;
   }
@@ -172,10 +186,10 @@
     display:block;
     font-size:12.5px;
     font-style:italic;
-    color:rgba(28,25,23,0.6);
+    color:var(--crema-suave);
     margin-top:1px;
   }
-  .row .price{ font-weight:700; white-space:nowrap; }
+  .row .price{ font-weight:500; white-space:nowrap; color:var(--ambar); }
 
   .note{
     font-size:14px;
@@ -184,7 +198,7 @@
     border-bottom:1px solid var(--rule);
   }
   .note:last-of-type{ border-bottom:none; }
-  .note strong{ font-family:'Fraunces', serif; font-style:italic; }
+  .note strong{ font-family:var(--display); font-style:italic; }
 
   .allergy{
     font-size:12px;
@@ -196,7 +210,7 @@
 
   .handle{
     text-align:center;
-    font-family:'Fraunces', serif;
+    font-family:var(--display);
     font-style:italic;
     font-size:14px;
     margin-top:14px;
